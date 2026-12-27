@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mem-witness"
+version = "0.1.0"
+description = "Content-addressed SHA-256 Merkle tree, O(log N) inclusion proof generator, and tamper-evident audit bundle verifier."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Subrat Sahu", email = "subratsahu195@gmail.com"}]
+dependencies = []
+
+[project.scripts]
+mem-witness = "mem_witness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
