@@ -1,0 +1,21 @@
+name: "mem-witness"
+description: "Content-addressed SHA-256 Merkle tree, O(log N) inclusion proof generator, and tamper-evident audit bundle verifier."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to mem-witness"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run mem-witness
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        mem-witness $TOOL_ARGS
